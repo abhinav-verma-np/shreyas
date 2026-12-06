@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shreyas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    background: #ff3155;
+    color: white;
+    border: 2px solid white;
+    padding: 14px 20px;
+    margin: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.2s;
+    touch-action: manipulation;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #ffea00;
+    color: black;
+}
+
+.container {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 25px 15px;
+    overflow: hidden;
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+}
+
+.top {
+    color: #ffea00;
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 85px);
+    font-weight: 1000;
+    text-transform: uppercase;
+    line-height: 1;
+    transform: rotate(-2deg);
+    text-shadow: 5px 5px #333;
+}
+
+h1 span {
+    color: #ff3155;
+}
+
+.subtitle {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: clamp(14px, 2vw, 19px);
+}
+
+.roast {
+    display: inline-block;
+    margin-top: 30px;
+    background: #ffea00;
+    color: black;
+    padding: 13px 22px;
+    font-weight: 900;
+    transform: rotate(2deg);
+}
+
+.face {
+    position: absolute;
+    top: 50%;
+    width: min(210px, 35vw);
+    height: min(260px, 42vw);
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 0 25px #ff3155;
+}
+
+.left-face {
+    animation: leftMove 8s linear infinite;
+}
+
+.right-face {
+    animation: rightMove 8s linear infinite;
+    animation-delay: 4s;
+}
+
+@keyframes leftMove {
+    0% {
+        left: -300px;
+        transform: translateY(-50%) rotate(-12deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    40% {
+        left: calc(100% + 50px);
+        transform: translateY(-50%) rotate(12deg);
+        opacity: 1;
+    }
+    50%, 100% { opacity: 0; }
+}
+
+@keyframes rightMove {
+    0% {
+        right: -300px;
+        transform: translateY(-50%) rotate(12deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    40% {
+        right: calc(100% + 50px);
+        transform: translateY(-50%) rotate(-12deg);
+        opacity: 1;
+    }
+    50%, 100% { opacity: 0; }
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* GAME SCREEN */
+
+#gameScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #101010;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#gameScreen h2 {
+    color: #ffea00;
+    margin: 12px;
+    font-size: clamp(22px, 5vw, 32px);
+}
+
+.game-area {
+    position: relative;
+    width: min(360px, 90vw);
+    margin: 12px auto;
+}
+
+#gameCanvas {
+    background: #87ceeb;
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 4px solid white;
+    border-radius: 12px;
+    touch-action: none;
+}
+
+#startOverlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 350px;
+    padding: 25px;
+    background: rgba(0,0,0,0.92);
+    border: 2px solid #ffea00;
+    border-radius: 15px;
+    z-index: 5;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#startOverlay h2 {
+    color: #ff3155;
+    font-size: 23px;
+}
+
+#startOverlay p {
+    color: #ffea00;
+    font-weight: 900;
+    margin: 20px 0;
+    animation: pulse 1s infinite alternate;
+}
+
+#startOverlay small {
+    color: #aaa;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+#gameMessage {
+    color: #ff3155;
+    font-weight: bold;
+    margin: 12px;
+    min-height: 22px;
+}
+
+@media(max-width: 600px) {
+    .face {
+        width: 115px;
+        height: 155px;
+    }
+
+    .top {
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     BIRTHDAY HOMEPAGE
+================================== -->
+
+<div class="container">
+
+    <img id="face1" class="face left-face" alt="Birthday face 1">
+
+    <img id="face2" class="face right-face" alt="Birthday face 2">
+
+    <div class="content">
+
+        <div class="top">
+            ⚠ OFFICIAL BIRTHDAY INCIDENT ⚠
+        </div>
+
+        <h1>
+            HAPPY<br>
+            BIRTHDAY<br>
+            <span>YOU MENACE.</span>
+        </h1>
+
+        <p class="subtitle">
+            Another year older. Still running on 2 brain cells.
+        </p>
+
+        <div class="roast">
+            CERTIFIED IDIOT SINCE BIRTH.
+        </div>
+
+        <div class="game-buttons">
+
+            <button id="songButton">
+                🎵 PLAY THE ANTHEM
+            </button>
+
+            <button id="gameButton">
+                🎮 PLAY FLAPPY BESTIE
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        BEST FRIENDSHIP • QUESTIONABLE DECISIONS • 100% REGRET
+    </div>
+
+</div>
+
+
+<!-- =================================
+     AUDIO
+================================== -->
+
+<audio id="birthdaySong" preload="auto"></audio>
+<audio id="crashSound" preload="auto"></audio>
+
+
+<!-- =================================
+     GAME SCREEN
+================================== -->
+
+<div id="gameScreen">
+
+    <h2>FLAPPY BESTIE 💀</h2>
+
+    <p>Tap or press SPACE to fly. Try not to embarrass yourself.</p>
+
+    <div class="game-area">
+
+        <canvas id="gameCanvas" width="360" height="520"></canvas>
+
+        <div id="startOverlay">
+
+            <h2>READY TO EMBARRASS YOURSELF?</h2>
+
+            <p>🐤 TAP TO START</p>
+
+            <small>Press SPACE on a computer</small>
+
+        </div>
+
+    </div>
+
+    <button id="restartButton">RESTART</button>
+
+    <button id="exitButton">EXIT GAME</button>
+
+    <p id="gameMessage">WAITING FOR YOUR FIRST TAP.</p>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   MEDIA CONFIGURATION
+
+   PASTE YOUR PERMANENT HOSTED URLS HERE.
+   ========================================== */
+
+const MEDIA = {
+
+    // Homepage moving faces
+    face1: "https://your-host.com/face1.jpg",
+
+    face2: "https://your-host.com/face2.jpg",
+
+    // Independent Flappy Bestie character
+    flappyFace: "https://your-host.com/flappy-face.png",
+
+    // Audio files
+    birthdaySong: "https://your-host.com/birthday-song.mp3",
+
+    crashSound: "https://your-host.com/crash-sound.mp3"
+
+};
+
+
+/* ==========================================
+   LOAD MEDIA
+========================================== */
+
+const face1 = document.getElementById("face1");
+const face2 = document.getElementById("face2");
+
+const birthdaySong = document.getElementById("birthdaySong");
+const crashSound = document.getElementById("crashSound");
+
+const playerImage = new Image();
+
+function loadImage(element, url) {
+
+    if (!url || url.includes("your-host.com")) return;
+
+    element.src = url;
+
+    element.onerror = function() {
+        console.error("Could not load image:", url);
+    };
+
+}
+
+function loadAudio(element, url) {
+
+    if (!url || url.includes("your-host.com")) return;
+
+    element.src = url;
+
+    element.onerror = function() {
+        console.error("Could not load audio:", url);
+    };
+
+}
+
+loadImage(face1, MEDIA.face1);
+loadImage(face2, MEDIA.face2);
+
+if (MEDIA.flappyFace && !MEDIA.flappyFace.includes("your-host.com")) {
+
+    playerImage.src = MEDIA.flappyFace;
+
+    playerImage.onerror = function() {
+        console.error("Could not load Flappy face.");
+    };
+
+}
+
+loadAudio(birthdaySong, MEDIA.birthdaySong);
+loadAudio(crashSound, MEDIA.crashSound);
+
+
+/* ==========================================
+   BIRTHDAY MUSIC
+========================================== */
+
+const songButton = document.getElementById("songButton");
+
+songButton.addEventListener("click", function() {
+
+    if (!birthdaySong.src) {
+        alert("Add your birthday song URL in the MEDIA section first!");
+        return;
+    }
+
+    if (birthdaySong.paused) {
+
+        birthdaySong.play().then(() => {
+
+            songButton.textContent = "⏸ PAUSE THE ANTHEM";
+
+        }).catch(() => {
+
+            alert("Could not play the audio. Check your audio URL.");
+
+        });
+
+    } else {
+
+        birthdaySong.pause();
+
+        songButton.textContent = "🎵 PLAY THE ANTHEM";
+
+    }
+
+});
+
+birthdaySong.addEventListener("ended", function() {
+
+    songButton.textContent = "🎵 PLAY THE ANTHEM";
+
+});
+
+
+/* ==========================================
+   FLAPPY BESTIE GAME
+========================================== */
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let player;
+let pipes = [];
+let score = 0;
+
+let running = false;
+let gameOver = false;
+let started = false;
+
+let animationId;
+
+
+/* OPEN GAME */
+
+function openGame() {
+
+    document.getElementById("gameScreen").style.display = "block";
+
+    prepareGame();
+
+}
+
+
+/* PREPARE GAME */
+
+function prepareGame() {
+
+    cancelAnimationFrame(animationId);
+
+    player = {
+        x: 65,
+        y: 220,
+        velocity: 0,
+        size: 42
+    };
+
+    pipes = [];
+    score = 0;
+
+    running = false;
+    gameOver = false;
+    started = false;
+
+    addPipe();
+
+    document.getElementById("startOverlay").style.display = "block";
+
+    document.getElementById("gameMessage").textContent =
+        "WAITING FOR YOUR FIRST TAP.";
+
+    drawGame();
+
+}
+
+
+/* START GAME */
+
+function startGame() {
+
+    if (started || gameOver) return;
+
+    started = true;
+    running = true;
+
+    document.getElementById("startOverlay").style.display = "none";
+
+    player.velocity = -5.5;
+
+    gameLoop();
+
+}
+
+
+/* RESTART */
+
+function restartGame() {
+
+    prepareGame();
+
+}
+
+
+/* EXIT */
+
+function closeGame() {
+
+    running = false;
+
+    cancelAnimationFrame(animationId);
+
+    document.getElementById("gameScreen").style.display = "none";
+
+}
+
+
+/* FLAP */
+
+function flap() {
+
+    if (!started) {
+
+        startGame();
+
+        return;
+
+    }
+
+    if (!running || gameOver) return;
+
+    player.velocity = -5.5;
+
+}
+
+
+/* ADD PIPE */
+
+function addPipe() {
+
+    pipes.push({
+
+        x: canvas.width,
+
+        top: 60 + Math.random() * 190,
+
+        gap: 155,
+
+        scored: false
+
+    });
+
+}
+
+
+/* DRAW STATIC GAME */
+
+function drawGame() {
+
+    ctx.clearRect(0, 0, 360, 520);
+
+    ctx.fillStyle = "#87ceeb";
+    ctx.fillRect(0, 0, 360, 520);
+
+    ctx.fillStyle = "#d4a35b";
+    ctx.fillRect(0, 490, 360, 30);
+
+    drawPlayer();
+
+    ctx.fillStyle = "white";
+    ctx.font = "bold 28px Arial";
+    ctx.fillText("SCORE: 0", 12, 35);
+
+}
+
+
+/* DRAW PLAYER */
+
+function drawPlayer() {
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    ctx.arc(
+        player.x + player.size / 2,
+        player.y + player.size / 2,
+        player.size / 2,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.clip();
+
+    if (playerImage.complete && playerImage.naturalWidth > 0) {
+
+        ctx.drawImage(
+            playerImage,
+            player.x,
+            player.y,
+            player.size,
+            player.size
+        );
+
+    } else {
+
+        ctx.fillStyle = "#ff3155";
+        ctx.fill();
+
+        ctx.fillStyle = "white";
+        ctx.font = "28px Arial";
+        ctx.fillText("🤡", player.x, player.y + 33);
+
+    }
+
+    ctx.restore();
+
+}
+
+
+/* CRASH */
+
+function crash() {
+
+    if (gameOver) return;
+
+    gameOver = true;
+    running = false;
+
+    if (crashSound.src) {
+
+        crashSound.currentTime = 0;
+
+        crashSound.play().catch(() => {});
+
+    }
+
+    document.getElementById("gameMessage").textContent =
+        "GAME OVER. EVEN THE PIPES REJECTED YOU. 💀";
+
+}
+
+
+/* GAME LOOP */
+
+function gameLoop() {
+
+    if (!running) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // BACKGROUND
+    ctx.fillStyle = "#87ceeb";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // GROUND
+    ctx.fillStyle = "#d4a35b";
+    ctx.fillRect(0, 490, 360, 30);
+
+    // PLAYER PHYSICS
+    player.velocity += 0.25;
+    player.y += player.velocity;
+
+    // PLAYER
+    drawPlayer();
+
+    // OBSTACLES
+    pipes.forEach(pipe => {
+
+        pipe.x -= 2.5;
+
+        ctx.fillStyle = "#16a34a";
+
+        ctx.fillRect(
+            pipe.x,
+            0,
+            48,
+            pipe.top
+        );
+
+        ctx.fillRect(
+            pipe.x,
+            pipe.top + pipe.gap,
+            48,
+            canvas.height - pipe.top - pipe.gap
+        );
+
+        // COLLISION
+        const hit =
+
+            player.x + player.size > pipe.x &&
+
+            player.x < pipe.x + 48 &&
+
+            (
+
+                player.y < pipe.top ||
+
+                player.y + player.size > pipe.top + pipe.gap
+
+            );
+
+        if (hit) crash();
+
+        // SCORE
+        if (!pipe.scored && pipe.x + 48 < player.x) {
+
+            pipe.scored = true;
+
+            score++;
+
+        }
+
+    });
+
+    // REMOVE OLD PIPES
+    pipes = pipes.filter(pipe => pipe.x > -60);
+
+    // GENERATE PIPES
+    if (
+        pipes.length === 0 ||
+        pipes[pipes.length - 1].x < 200
+    ) {
+
+        addPipe();
+
+    }
+
+    // BOUNDARY COLLISION
+    if (player.y < 0 || player.y + player.size > 490) {
+
+        crash();
+
+    }
+
+    // SCORE
+    ctx.fillStyle = "white";
+    ctx.font = "bold 28px Arial";
+
+    ctx.fillText("SCORE: " + score, 12, 35);
+
+    if (running) {
+
+        animationId = requestAnimationFrame(gameLoop);
+
+    }
+
+}
+
+
+/* ==========================================
+   GAME CONTROLS
+========================================== */
+
+document.getElementById("gameButton").addEventListener("click", openGame);
+
+document.getElementById("restartButton").addEventListener("click", restartGame);
+
+document.getElementById("exitButton").addEventListener("click", closeGame);
+
+document.getElementById("startOverlay").addEventListener("pointerdown", function(e) {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    startGame();
+
+});
+
+canvas.addEventListener("pointerdown", function(e) {
+
+    e.preventDefault();
+
+    flap();
+
+});
+
+document.addEventListener("keydown", function(e) {
+
+    if (
+        e.code === "Space" &&
+        document.getElementById("gameScreen").style.display === "block"
+    ) {
+
+        e.preventDefault();
+
+        flap();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
